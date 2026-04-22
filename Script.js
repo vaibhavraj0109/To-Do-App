@@ -30,9 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         progressBar.style.width = `${progressPercent}%`;
     };
 
-    // =========================
-    // LOCAL STORAGE
-    // =========================
+   
     const saveTaskToLocalStorage = () => {
         const tasks = Array.from(taskList.querySelectorAll('li')).map(li => ({
             text: li.querySelector('span').textContent,
@@ -53,9 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateProgress();
     };
 
-    // =========================
-    // CREATE TASK ELEMENT
-    // =========================
     const createTaskElement = (taskText, isCompleted = false) => {
         const li = document.createElement('li');
 
@@ -71,14 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const checkbox = li.querySelector('.checkbox');
         const editBtn = li.querySelector('.edit-btn');
 
-        // Initial completed state
         if (isCompleted) {
             li.classList.add('completed');
             editBtn.disabled = true;
             editBtn.style.opacity = 0.5;
         }
 
-        // Checkbox change
+     
         checkbox.addEventListener('change', () => {
             const isChecked = checkbox.checked;
 
@@ -90,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
             saveTaskToLocalStorage();
         });
 
-        // Edit task
         editBtn.addEventListener('click', () => {
             if (!checkbox.checked) {
                 taskInput.value = li.querySelector('span').textContent;
@@ -102,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Delete task
         li.querySelector('.delete-btn').addEventListener('click', () => {
             li.remove();
 
@@ -114,9 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
         taskList.appendChild(li);
     };
 
-    // =========================
-    // ADD TASK
-    // =========================
     const addTask = (event) => {
         event.preventDefault();
 
@@ -124,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!taskText) return;
 
-        // 🚫 Limit to 5 tasks
+      
         if (taskList.children.length >= 5) {
             alert("You can only add up to 5 tasks.");
             return;
