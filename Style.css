@@ -13,9 +13,7 @@ body {
     align-items: center;
     min-height: 100vh;
     background: url(./images/background.jpg) no-repeat center center/cover;
-    padding: 20px;
-    /* Prevents zoom on input focus for iOS */
-    touch-action: manipulation;
+    padding: 16px;
 }
 
 .container {
@@ -24,7 +22,7 @@ body {
     align-items: center;
     width: 100%;
     height: 100%;
-    padding: 0 15px;
+    padding: 0;
 }
 
 .todo-app {
@@ -41,16 +39,70 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     border: 3px solid rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(10px);
-    /* For better performance on mobile */
     -webkit-backdrop-filter: blur(10px);
 }
 
 .todo-app h1 {
-    font-size: 2rem;
+    font-size: 1.8rem;
     text-align: center;
-    word-break: keep-all;
 }
 
+/* Stats Container - FIXED for mobile */
+.stat-container {
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.details {
+    flex: 1;
+}
+
+.details h3 {
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+#progressbar {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    position: relative;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #4dff6e;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    width: 70px;
+    height: 70px;
+    background: #4dff6e;
+    border: 2px solid rgba(180, 255, 195, 0.18);
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    color: #000;
+    flex-shrink: 0;
+}
+
+/* Input Area */
 .input-area {
     display: flex;
     justify-content: space-between;
@@ -65,11 +117,9 @@ body {
     border: none;
     outline: none;
     border-radius: 22px;
-    font-size: 1rem;
-    background: rgba(180, 255, 195, 0.18);
-    color: #dbdbdb;
-    /* Prevents zoom on focus for iOS */
     font-size: 16px;
+    background: rgba(180, 255, 195, 0.18);
+    color: #fff;
 }
 
 .input-area input::placeholder {
@@ -83,33 +133,16 @@ body {
     padding: 12px;
     border-radius: 50%;
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     background: rgba(180, 255, 195, 0.18);
     border: 2px solid rgba(255, 255, 255, 0.18);
     cursor: pointer;
     transition: all 0.2s ease;
-    /* Better touch target */
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 46px;
+    min-height: 46px;
 }
 
-/* Touch-friendly hover states for mobile */
-@media (hover: hover) {
-    .input-area button:hover {
-        transform: scale(1.1);
-        background: #4dff6e;
-    }
-    
-    .task-buttons button:hover {
-        transform: scale(1.2);
-    }
-}
-
-/* Active state for touch devices */
-.input-area button:active {
-    transform: scale(0.95);
-}
-
+/* Task List - FIXED for mobile */
 .todos-container {
     display: flex;
     align-items: center;
@@ -126,43 +159,34 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 10px;
+    padding: 12px 12px;
     margin-bottom: 10px;
     border-radius: 30px;
     background: rgba(180, 255, 195, 0.18);
     font-size: 1rem;
     color: #ffffff;
-    position: relative;
     transition: box-shadow 0.2s ease;
-    /* Better touch target */
-    min-height: 54px;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-#task-list li:hover {
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
+/* Checkbox */
 #task-list li .checkbox {
-    min-width: 24px;
-    height: 24px;
+    min-width: 22px;
+    width: 22px;
+    height: 22px;
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
     transition: all 0.2s ease;
-    /* Better touch target */
-    min-width: 44px;
-    min-height: 44px;
-    width: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
 }
 
 #task-list li .checkbox:checked {
     background: #4dff6e;
-    position: relative;
 }
 
 #task-list li .checkbox:checked::before {
@@ -171,45 +195,42 @@ body {
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: 1.2rem;
-    font-weight: bold;
+    font-size: 0.8rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
+/* Task Text */
 #task-list li span {
     flex: 1;
-    margin: 0 8px;
     word-wrap: break-word;
     word-break: break-word;
-    padding: 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
+/* Task Buttons */
 .task-buttons {
     display: flex;
     gap: 8px;
-    align-items: center;
+    flex-shrink: 0;
 }
 
 .task-buttons button {
     background: rgba(255, 255, 255, 0.18);
     border: none;
     border-radius: 50%;
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     color: #fff;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Better touch target */
-    min-width: 44px;
-    min-height: 44px;
-}
-
-/* Active state for touch devices */
-.task-buttons button:active {
-    transform: scale(0.95);
 }
 
 .task-buttons .edit-btn {
@@ -220,316 +241,260 @@ body {
     background: #4dff6e;
 }
 
+/* Completed Task */
 #task-list li.completed span {
     text-decoration: 2px line-through;
     color: #000000;
     opacity: 0.7;
 }
 
-.stat-container {
-    padding: 15px 20px;
-    border-radius: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    width: 100%;
-    flex-wrap: wrap;
-}
-
-.details {
-    flex: 1;
-    min-width: 120px;
-}
-
-.details h3 {
-    color: #ffffff;
-    font-size: 1rem;
-}
-
-#progressbar {
-    width: 100%;
-    height: 7px;
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 20px;
-    position: relative;
-    margin-top: 12px;
-}
-
-#progress {
-    width: 0%;
-    height: 100%;
-    background: #4dff6e;
-    border-radius: 20px;
-    transition: width 0.3s ease;
-}
-
-#numbers {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 70px;
-    height: 70px;
-    background: #4dff6e;
-    border: 2px solid rgba(180, 255, 195, 0.18);
-    font-weight: bold;
-    border-radius: 50%;
-    font-size: 1.3rem;
-}
-
 /* ========== RESPONSIVE DESIGN ========== */
 
-/* Tablet Devices (768px and below) */
-@media (max-width: 768px) {
-    .todo-app {
-        max-width: 90%;
-        padding: 1.5rem;
-        gap: 20px;
-    }
-    
-    .todo-app h1 {
-        font-size: 1.8rem;
-    }
-    
-    #task-list li {
-        padding: 10px 8px;
-        font-size: 0.95rem;
-    }
-    
-    .task-buttons button {
-        width: 35px;
-        height: 35px;
-        min-width: 40px;
-        min-height: 40px;
-    }
-    
-    .stat-container {
-        padding: 12px 15px;
-    }
-    
-    #numbers {
-        width: 60px;
-        height: 60px;
-        font-size: 1.2rem;
-    }
-}
-
-/* Mobile Landscape (480px and below) */
-@media (max-width: 480px) {
+/* Mobile Devices (up to 600px) */
+@media (max-width: 600px) {
     body {
-        padding: 15px;
+        padding: 12px;
         align-items: flex-start;
         padding-top: 20px;
-        padding-bottom: 20px;
     }
-    
-    .container {
-        padding: 0;
-    }
-    
+
     .todo-app {
-        max-width: 100%;
         padding: 1.2rem;
-        gap: 18px;
+        gap: 20px;
     }
-    
+
     .todo-app h1 {
         font-size: 1.5rem;
     }
-    
-    .input-area {
-        gap: 8px;
+
+    /* Stats container - horizontal layout maintained */
+    .stat-container {
+        padding: 12px 15px;
+        gap: 12px;
     }
-    
+
+    .details h3 {
+        font-size: 0.85rem;
+    }
+
+    #numbers {
+        min-width: 55px;
+        width: 55px;
+        height: 55px;
+        font-size: 1.1rem;
+    }
+
+    /* Input area */
     .input-area input {
         padding: 10px 15px;
         font-size: 14px;
     }
-    
+
     .input-area button {
+        min-width: 42px;
+        min-height: 42px;
         padding: 10px;
-        min-width: 40px;
-        min-height: 40px;
     }
-    
+
+    /* Task items - Better spacing */
     #task-list li {
-        padding: 8px 6px;
-        margin-bottom: 8px;
-        font-size: 0.9rem;
-        flex-wrap: wrap;
+        padding: 10px 12px;
         gap: 8px;
     }
-    
+
     #task-list li .checkbox {
-        min-width: 40px;
-        min-height: 40px;
-        width: 40px;
+        min-width: 20px;
+        width: 20px;
+        height: 20px;
     }
-    
+
     #task-list li span {
-        flex: 1;
-        min-width: calc(100% - 120px);
         font-size: 0.9rem;
     }
-    
-    .task-buttons {
-        gap: 6px;
-    }
-    
+
     .task-buttons button {
         width: 32px;
         height: 32px;
-        min-width: 38px;
-        min-height: 38px;
-        font-size: 0.8rem;
-    }
-    
-    .stat-container {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-        padding: 12px;
-    }
-    
-    .details {
-        text-align: center;
-    }
-    
-    .details h3 {
-        font-size: 0.95rem;
-    }
-    
-    #numbers {
-        width: 55px;
-        height: 55px;
-        font-size: 1.1rem;
-        align-self: center;
+        font-size: 0.75rem;
     }
 }
 
-/* Small Mobile Devices (375px and below) */
-@media (max-width: 375px) {
+/* Small Mobile (up to 480px) - CRITICAL FIXES */
+@media (max-width: 480px) {
     .todo-app {
         padding: 1rem;
-        gap: 15px;
+        gap: 18px;
     }
-    
+
     .todo-app h1 {
         font-size: 1.3rem;
     }
-    
-    .input-area input {
-        padding: 8px 12px;
-        font-size: 13px;
+
+    /* Stats - Keep horizontal but smaller */
+    .stat-container {
+        padding: 10px 12px;
+        gap: 10px;
     }
-    
-    .input-area button {
-        padding: 8px;
-        min-width: 38px;
-        min-height: 38px;
-        font-size: 1rem;
+
+    .details h3 {
+        font-size: 0.8rem;
     }
-    
-    #task-list li {
-        padding: 8px 5px;
-        flex-direction: column;
-        align-items: stretch;
-        border-radius: 15px;
-    }
-    
-    #task-list li .checkbox {
-        align-self: flex-start;
-        min-width: 38px;
-        min-height: 38px;
-        width: 38px;
-    }
-    
-    #task-list li span {
-        margin: 5px 0;
-        padding: 5px;
-        text-align: left;
-    }
-    
-    .task-buttons {
-        justify-content: flex-end;
-        margin-top: 5px;
-    }
-    
-    .task-buttons button {
-        width: 38px;
-        height: 38px;
-        min-width: 40px;
-        min-height: 40px;
-    }
-    
+
     #numbers {
+        min-width: 50px;
         width: 50px;
         height: 50px;
         font-size: 1rem;
     }
+
+    /* Input area */
+    .input-area {
+        gap: 8px;
+    }
+
+    .input-area input {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .input-area button {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 8px;
+        font-size: 1rem;
+    }
+
+    /* Task items - FIXED: No wrap, proper spacing */
+    #task-list li {
+        padding: 8px 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+
+    #task-list li .checkbox {
+        min-width: 18px;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    #task-list li span {
+        font-size: 0.85rem;
+        padding: 2px 0;
+    }
+
+    .task-buttons {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .task-buttons button {
+        width: 30px;
+        height: 30px;
+        font-size: 0.7rem;
+    }
 }
 
-/* Large Desktop Optimization */
-@media (min-width: 1200px) {
+/* Very Small Mobile (up to 380px) */
+@media (max-width: 380px) {
+    .todo-app {
+        padding: 0.9rem;
+    }
+
+    #task-list li {
+        padding: 8px 8px;
+        gap: 6px;
+    }
+
+    #task-list li .checkbox {
+        min-width: 16px;
+        width: 16px;
+        height: 16px;
+    }
+
+    #task-list li span {
+        font-size: 0.8rem;
+    }
+
+    .task-buttons button {
+        width: 28px;
+        height: 28px;
+        font-size: 0.65rem;
+    }
+
+    .task-buttons {
+        gap: 4px;
+    }
+
+    .stat-container {
+        padding: 8px 10px;
+    }
+
+    #numbers {
+        min-width: 45px;
+        width: 45px;
+        height: 45px;
+        font-size: 0.9rem;
+    }
+
+    .details h3 {
+        font-size: 0.75rem;
+    }
+}
+
+/* Tablet Devices */
+@media (min-width: 601px) and (max-width: 1024px) {
     .todo-app {
         max-width: 550px;
-        padding: 2rem;
+        padding: 1.8rem;
     }
-    
-    .todo-app h1 {
-        font-size: 2.2rem;
-    }
-    
+
     #task-list li {
-        padding: 12px 15px;
-        font-size: 1.1rem;
+        padding: 14px 16px;
+    }
+
+    .task-buttons button {
+        width: 36px;
+        height: 36px;
     }
 }
 
 /* Touch Device Optimizations */
 @media (hover: none) and (pointer: coarse) {
-    /* Better touch targets for mobile */
     button, 
-    .checkbox,
-    .task-buttons button {
+    .checkbox {
         cursor: default;
     }
     
-    /* Remove hover effects on touch devices */
+    .input-area button:active {
+        transform: scale(0.95);
+    }
+    
+    .task-buttons button:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Hover effects only for devices with hover capability */
+@media (hover: hover) {
     .input-area button:hover {
-        transform: none;
-        background: rgba(180, 255, 195, 0.18);
+        transform: scale(1.1);
+        background: #4dff6e;
     }
     
     .task-buttons button:hover {
-        transform: none;
+        transform: scale(1.1);
     }
 }
 
-/* Fix for iOS Safari zoom issues */
-@media screen and (-webkit-min-device-pixel-ratio: 0) {
-    select,
-    textarea,
-    input {
-        font-size: 16px;
-    }
+/* Fix for iOS */
+input, textarea {
+    -webkit-appearance: none;
+    appearance: none;
 }
 
-/* Smooth scrolling for better UX */
+/* Smooth scrolling */
 html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-}
-
-/* Improve text readability on mobile */
-@media (max-width: 480px) {
-    body {
-        -webkit-text-size-adjust: 100%;
-    }
-    
-    .todo-app {
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-    }
 }
